@@ -1,6 +1,6 @@
 echo off
 rem	-------	Make vz???.com -------
-rem	usage: mk [98,J31,IBM,IBMJ,AX,55,US]
+rem	usage: mk [98,98EN,J31,IBM,IBMJ,AX,55,US]
 rem	       mk vmap
 rem
 rem	%ASM%	:assembler name cap (opt,t,m)  ex: set asm=opt
@@ -15,13 +15,18 @@ goto mk_98
 
 :init2
 type nul >dummy
-for %%a in (98 j31 J31 ibm IBM ibmj IBMJ ax AX 55 us US) do if "%1"=="%%a" goto mk_%%a
+for %%a in (98 98en 98EN j31 J31 ibm IBM ibmj IBMJ ax AX 55 us US) do if "%1"=="%%a" goto mk_%%a
 command /c ac %1
 lk %1
 
 :mk_98
 set HARD=
 set masm=/dPC98
+goto makevz
+
+:mk_98EN
+set HARD=
+set masm=/dPC98 /dMSG_JP=FALSE
 goto makevz
 
 :mk_J31
@@ -76,4 +81,3 @@ lk
 
 :error
 echo 
-
