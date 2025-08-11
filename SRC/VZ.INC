@@ -61,10 +61,16 @@ IFNDEF PC98
   IFNDEF J31
     IFNDEF IBMJ
       IFNDEF JBM
-MSG_US		equ	TRUE
+        IFNDEF MSG_JP
+MSG_JP		equ	FALSE
+        ENDIF
       ENDIF
     ENDIF
   ENDIF
+ENDIF
+
+IFNDEF MSG_JP
+MSG_JP		equ TRUE
 ENDIF
 
 IFNDEF PC98
@@ -904,4 +910,3 @@ _text		ends
 
 	.list
 	assume	cs:cgroup, ss:cgroup
-

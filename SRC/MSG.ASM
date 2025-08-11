@@ -29,7 +29,7 @@ IFDEF US
 ENDIF
 		db	0
 
-IFNDEF MSG_US
+IF MSG_JP
 GDATA mg_ask,	db,	<'か？ (Y/N) ',0>
 GDATA message,	db,	0
 		db	2,'は見つかりません. 新規ファイルです',0	;1
@@ -114,23 +114,23 @@ GDATA message,	db,	0
 		db	'Strings not found',0				;19
 		db	'Replace all',0					;20
 		db	'Replace',0					;21
-		db	1,'Replace %5u strings.',0			;22
+		db	1,'Replaced %5u string(s).',0			;22
 		db	'Move position & hit [Enter].',0		;23
 		db	'No differenece.',0				;24
-		db	'Differenece encountered.',0			;25
-		db	'Braces not found.',0				;26
+		db	'Difference encountered.',0			;25
+		db	'No Braces found.',0				;26
 		db	2,' is here.',0					;27
 		db	'Set marker.',0					;28
 		db	1,'Read %5u terms. (%d bytes free)',0		;29
-		db	2,' already exist.',0				;30
+		db	2,' already exists.',0				;30
 		db	2,' is an invalid pass.',0			;31
 		db	2,' is read only',0				;32
 		db	'New file.',0					;33
-		db	3,' already exist. Overwrite',0			;34
+		db	3,' already exists. Overwrite',0			;34
 		db	3,' not found. Create',0			;35
 		db	'Cannot change',0				;36
 		db	'Abandon Edit',0				;37
-		db	1,'Delete %u files. Sure',0			;38
+		db	1,'Delete %u file(s). Sure',0			;38
 
 GDATA mg_exit,	db	<'Type EXIT to return.',CR,LF,'$'>
 GDATA mg_install,db	<'installed.'>
@@ -160,7 +160,7 @@ GDATA grctbl,	db,	<0C4h,0B3h,0DAh,0BFh,0C0h,0D9h,0DDh,0DEh,1Ah,19h,11h>
 ENDIF
 		db	0
 
-IFNDEF MSG_US
+IF MSG_JP
 GDATA sym_page,db,	<'ＰＣＳ□'>
 ELSE
 GDATA sym_page,db,	<'PgCmSt[]'>
@@ -176,7 +176,7 @@ _tail		segment
 
 ;--- Startup messages  ---
 
-IFNDEF MSG_US
+IF MSG_JP
 GDATA mg_remove,db,	<'メモリを解放しました.',CR,LF,'$'>
 GDATA mg_rmerr,	db,	<'編集中のテキストがあります.',CR,LF,'$'>
 GDATA mg_noent,	db,	<'"が見つかりません.$'>
@@ -210,7 +210,7 @@ ENDIF
 GDATA mg_hardng,db,	<'Illegal mode!',CR,LF,7,'$'>
 
 GDATA mg_title,	label,	byte
-IFNDEF MSG_US
+IF MSG_JP
 		db	'ＶZ Editor '
 ELSE
 		db	'VZ Editor '
@@ -222,10 +222,10 @@ IFDEF IBMAX
 	      db	'AX '
 ENDIF
 IFDEF DOSV
-  IFDEF MSG_US
-	      db	'DOS/V '
-  ELSE
+  IF MSG_JP
 	      db	'DOS/V(JP) '
+  ELSE
+	      db	'DOS/V '
   ENDIF
 ENDIF
 IFDEF JBM
@@ -249,4 +249,3 @@ GDATA code_end,	label,	near
 _tail		ends
 
 	end
-
